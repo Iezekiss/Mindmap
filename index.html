@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mind Flow Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="panel">
+          <h1>Mind Flow Studio</h1>
+          <p class="panel-copy">
+            Визуальный редактор майнд-карт: добавляйте фигуры, соединяйте их
+            стрелками, меняйте стиль текста и экспортируйте результат в PNG.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>Добавить элемент</h2>
+          <div class="button-grid">
+            <button class="tool-button" data-node-type="topic">Тема</button>
+            <button class="tool-button" data-node-type="cloud">Облако</button>
+            <button class="tool-button" data-node-type="circle">Идея</button>
+            <button class="tool-button" data-node-type="diamond">Решение</button>
+            <button class="tool-button" data-node-type="text">Текст</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Связи и файл</h2>
+          <div class="stacked-actions">
+            <button id="connectButton" class="accent-button">Связать стрелкой</button>
+            <button id="exportButton">Экспорт PNG</button>
+            <label class="file-label" for="pngImportInput">Импорт PNG</label>
+            <input id="pngImportInput" type="file" accept="image/png" />
+            <button id="clearBackgroundButton">Убрать PNG</button>
+          </div>
+          <p id="statusLine" class="status-line">Готово к редактированию.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Настройки выделенного</h2>
+          <div class="control-group">
+            <label for="nodeText">Текст</label>
+            <textarea id="nodeText" rows="3" placeholder="Введите текст"></textarea>
+          </div>
+          <div class="control-row">
+            <div class="control-group">
+              <label for="fontSize">Размер текста</label>
+              <input id="fontSize" type="range" min="12" max="42" value="18" />
+            </div>
+            <div class="control-group">
+              <label for="nodeWidth">Ширина</label>
+              <input id="nodeWidth" type="range" min="90" max="280" value="160" />
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control-group">
+              <label for="nodeHeight">Высота</label>
+              <input id="nodeHeight" type="range" min="50" max="180" value="90" />
+            </div>
+            <div class="control-group">
+              <label for="fontWeight">Насыщенность</label>
+              <select id="fontWeight">
+                <option value="400">Обычный</option>
+                <option value="600">Полужирный</option>
+                <option value="700">Жирный</option>
+              </select>
+            </div>
+          </div>
+          <div class="color-grid">
+            <div class="control-group">
+              <label for="fillColor">Заливка</label>
+              <input id="fillColor" type="color" value="#fff3c4" />
+            </div>
+            <div class="control-group">
+              <label for="strokeColor">Контур</label>
+              <input id="strokeColor" type="color" value="#1f2937" />
+            </div>
+            <div class="control-group">
+              <label for="textColor">Текст</label>
+              <input id="textColor" type="color" value="#111827" />
+            </div>
+          </div>
+          <button id="deleteButton" class="danger-button">Удалить выделенное</button>
+        </div>
+      </aside>
+
+      <main class="workspace-shell">
+        <div class="workspace-header">
+          <span>Холст</span>
+          <span>Перетаскивайте блоки мышью. Двойной клик по тексту тоже редактирует содержимое.</span>
+        </div>
+        <div id="workspaceFrame" class="workspace-frame">
+          <svg
+            id="mindmapCanvas"
+            class="workspace"
+            viewBox="0 0 1400 900"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="arrowhead"
+                markerWidth="12"
+                markerHeight="8"
+                refX="10"
+                refY="4"
+                orient="auto"
+                markerUnits="strokeWidth"
+              >
+                <path d="M 0 0 L 12 4 L 0 8 z" fill="#1f2937"></path>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="1400" height="900" fill="#f4f6fb"></rect>
+            <g id="backgroundLayer"></g>
+            <g id="edgesLayer"></g>
+            <g id="nodesLayer"></g>
+          </svg>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
